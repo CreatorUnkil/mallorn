@@ -1042,10 +1042,45 @@
         color: #383e41;
       }
     </style>
-    <link rel="icon" href="/img/favicon.png" sizes="32x32" />
-    <link rel="icon" href="/img/favicon.png" />
-    <link rel="apple-touch-icon" href="/img/favicon.png" />
-    <meta name="msapplication-TileImage" content="/img/favicon.png" />
+    <link rel="icon" href="/img/favicon-mallorn.png" sizes="32x32" />
+    <link rel="icon" href="/img/favicon-mallorn.png" />
+    <link rel="apple-touch-icon" href="/img/favicon-mallorn.png" />
+    <meta name="msapplication-TileImage" content="/img/favicon-mallorn.png" />
+
+    <!-- Mobile layout fixes: only applies on phones (767px wide or less) -->
+    <style>
+      @media (max-width: 767px) {
+        /* Images never wider than the screen */
+        img { max-width: 100%; height: auto; }
+
+        /* Contact us: stack the text above the form instead of side by side */
+        #contact-us {
+          flex-direction: column !important;
+          padding: 1.5rem 1rem !important;
+        }
+        #contact-us > div,
+        #contact-us > form {
+          max-width: 100% !important;
+          width: 100% !important;
+        }
+        #contact-us a { overflow-wrap: anywhere; }
+
+        /* Contact form: put two fields per row only if they fit, otherwise one per row */
+        #contact-us form > div { flex-wrap: wrap; }
+        #contact-us form > div > input {
+          flex: 1 1 140px;
+          min-width: 0;
+        }
+        /* Dropdowns have long questions, so each gets a full row */
+        #contact-us form > div > select {
+          flex: 1 1 100%;
+          min-width: 0;
+        }
+
+        /* Section headings: hide the small decorative line that overlaps the first word */
+        .heading-default h3::before { display: none; }
+      }
+    </style>
   </head>
 
   <body
@@ -1148,14 +1183,14 @@
                             fetchpriority="high"
                             width="576"
                             height="576"
-                            src="/img/logo.png"
-                            class="custom-logo"
+                            src="/img/logo_7june.png"
+                            class="custom-logo" style="width: 150px; height: 75px; object-fit: contain"
                             alt="MALLORN"
                             decoding="async"
                             srcset="
-                              /img/logo.png 576w,
-                              /img/logo.png 300w,
-                              /img/logo.png 150w
+                              /img/logo_7june.png 576w,
+                              /img/logo_7june.png 300w,
+                              /img/logo_7june.png 150w
                             "
                             sizes="(max-width: 576px) 100vw, 576px"
                         /></a>
@@ -1208,14 +1243,14 @@
                           fetchpriority="high"
                           width="576"
                           height="576"
-                          src="/img/logo.png"
-                          class="custom-logo"
+                          src="/img/logo_7june.png"
+                          class="custom-logo" style="width: 150px; height: 75px; object-fit: contain"
                           alt="MALLORN"
                           decoding="async"
                           srcset="
-                            /img/logo.png 576w,
-                            /img/logo.png 300w,
-                            /img/logo.png 150w
+                            /img/logo_7june.png 576w,
+                            /img/logo_7june.png 300w,
+                            /img/logo_7june.png 150w
                           "
                           sizes="(max-width: 576px) 100vw, 576px"
                       /></a>
@@ -2489,8 +2524,9 @@
     <div style="position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 80px; height: 4px; background: linear-gradient(to right, #e50914, #8e2de2); border-radius: 2px;"></div>
   </h1>
   
-  <!-- Team grid -->
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; padding: 20px; max-width: 1400px; margin: 0 auto; position: relative; z-index: 2;">
+  <!-- Team grid: max-width 1000px gives 3 cards per row on desktop (card size unchanged) -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; padding: 20px; max-width: 1000px; margin: 0 auto; position: relative; z-index: 2;">
+    
     <!-- Team member 1 -->
     <div class="team-card" data-name="Satyender Kumar" data-role="CEO and Founder" data-bio="Satyender is the visionary behind our company, with 7+ years of experience in the industry. He has a passion for innovation and a commitment to excellence. Satyender is a strategic thinker, with a knack for identifying new opportunities and driving growth. His leadership inspires the team to push boundaries and achieve success in every project.">
       <div class="card-inner">
@@ -2531,7 +2567,7 @@
       </div>
     </div>
     
-    <!-- Team member 3 -->
+    <!-- Hidden: Sanjiv Kumar
     <div class="team-card" data-name="Sanjiv Kumar" data-role="Data Analyst" data-bio="Sanjiv is a result-oriented professional with 5+ years of experience in data analytics. He specializes in extracting actionable insights from complex datasets, enabling informed decision-making. Sanjiv is proficient in various data analysis tools and has a strong understanding of statistical techniques. His ability to present data in a clear and meaningful way adds significant value to every project he works on.">
       <div class="card-inner">
         <div class="card-front" style="background: url('./img/team-3.jpg') center/cover;">
@@ -2550,8 +2586,10 @@
         </div>
       </div>
     </div>
-    
-    <!-- Team member 4 -->
+     -->
+
+
+    <!-- Team member 3 -->
     <div class="team-card" data-name="Adrija Sengupta" data-role="Patent Research Analyst" data-bio="Adrija brings a sharp analytical mindset and a detail-oriented approach to our patent research team. With a strong foundation in intellectual property and a passion for innovation, she plays a key role in uncovering valuable insights from complex patent landscapes. Her commitment to precision and continuous learning adds depth to every project she undertakes.">
       <div class="card-inner">
         <div class="card-front" style="background: url('./img/team-5.jpg') center/cover;">
@@ -2571,7 +2609,67 @@
       </div>
     </div>
     
+    <!-- Team member 4 -->
+    <div class="team-card" data-name="Vaishali Kawadkar" data-role="Patent Research Analyst" data-bio="Vaishali Kawadkar is a Patent Research Analyst with 2 years of experience in patent research, patent drafting, and FER (First Examination Report) preparation. She holds an M.Tech in Microelectronics and VLSI Design, with a strong technical understanding of semiconductor technologies, electronic systems, and integrated circuits. She also has experience in prior art analysis and technology research.">
+      <div class="card-inner">
+        <div class="card-front" style="background: url('./img/team-6.jpg') center/cover;">
+          <div class="card-overlay">
+            <h3>Vaishali Kawadkar</h3>
+            <p>Patent Research Analyst</p>
+          </div>
+        </div>
+        <div class="card-back">
+          <div class="social-icons">
+            <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+          </div>
+          <div class="view-btn">View Profile</div>
+        </div>
+      </div>
+    </div>
+
     <!-- Team member 5 -->
+    <div class="team-card" data-name="Sneha Chauhan" data-role="Patent Research Analyst" data-bio="Sneha Chauhan is a Patent Research Analyst with a year of experience in patent research and analysis. She holds an M.Tech in Biotechnology, with a strong technical understanding of biological sciences and biotechnology. She has experience in patent searching, prior art analysis, and technology research, supporting innovation assessment and intellectual property development.">
+      <div class="card-inner">
+        <div class="card-front" style="background: url('./img/team-7.jpg') center/cover;">
+          <div class="card-overlay">
+            <h3>Sneha Chauhan</h3>
+            <p>Patent Research Analyst</p>
+          </div>
+        </div>
+        <div class="card-back">
+          <div class="social-icons">
+            <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+          </div>
+          <div class="view-btn">View Profile</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Team member 6 -->
+    <div class="team-card" data-name="Prashant Saxena" data-role="Digital Marketing Specialist" data-bio="Software Developer with a B.Tech in Information Technology from IMS Engineering College and a PG Diploma from CDAC Noida. Skilled in Java, Spring Boot, React.js, and full-stack application development. Experienced in building scalable applications, REST APIs, and event-driven systems using Kafka and PostgreSQL.">
+      <div class="card-inner">
+        <div class="card-front" style="background: url('./img/team-8.jpg') center/cover;">
+          <div class="card-overlay">
+            <h3>Prashant Saxena</h3>
+            <p>Digital Marketing Specialist</p>
+          </div>
+        </div>
+        <div class="card-back">
+          <div class="social-icons">
+            <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+          </div>
+          <div class="view-btn">View Profile</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hidden: Vishruti Vishen
     <div class="team-card" data-name="Vishruti Vishen" data-role="Patent Research Analyst" data-bio="Vishruti has a deep understanding of client needs and better understanding in handling project management. With a strong background in patent research, she is able to offer strategic insights that align with clients' goals. Vishruti's ability to manage complex projects and ensure timely delivery of quality results has made her a valuable asset to the team. She is highly skilled at balancing client expectations with innovative solutions, always striving for excellence.">
       <div class="card-inner">
         <div class="card-front" style="background: url('./img/team-4.png') center/cover;">
@@ -2590,8 +2688,10 @@
         </div>
       </div>
     </div>
+    -->
+
   </div>
-  
+  <!-- End: Team grid -->
   <!-- Modal -->
   <div id="teamModal" class="modal">
     <div class="modal-content">

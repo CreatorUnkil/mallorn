@@ -44,3 +44,34 @@
     width:3.2cm;
 }
 
+
+/* =========================================================
+   Mobile layout fixes (phones, 767px wide or less)
+   Loaded by every page. Uses !important because the page
+   layouts are written as inline styles in the HTML.
+   ========================================================= */
+@media (max-width: 767px) {
+  /* Images never wider than the screen */
+  img { max-width: 100% !important; height: auto; }
+
+  /* Boxes with a fixed minimum width (industry pages): one full-width box per row */
+  [style*="min-width: 300px"],
+  [style*="min-width: 280px"] {
+    min-width: 0 !important;
+    flex: 1 1 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* services.html: image and text stack instead of sitting side by side */
+  .animate-section {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .animate-section > img,
+  .animate-section > div { width: 100% !important; }
+
+  /* ipnews1.html: news columns stack one under another */
+  .news-layout { flex-direction: column !important; padding: 12px !important; }
+  .news-layout > div { flex: none !important; width: 100% !important; }
+  .news-layout img[style*="width: 80px"] { flex-shrink: 0; width: 80px !important; height: 80px !important; object-fit: cover; }
+}
